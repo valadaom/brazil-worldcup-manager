@@ -1,0 +1,27 @@
+---
+description: Core project guidelines for Football Team Manager
+alwaysApply: true
+---
+
+# Football Team Manager Guidelines
+
+- Use English for code, filenames, API routes, variables, classes, tests, commits, and user-facing project documentation.
+- Follow Clean Architecture: `Domain` has no external dependencies, `Application` depends only on `Domain`, `Infrastructure` implements application ports, and `Api` composes the app.
+- Develop business behavior with TDD first, especially player validation, coordinate-to-position mapping, formation calculation, services, repositories, and API contracts.
+- Do not use Entity Framework, Dapper, or Mediator. Use explicit services, interfaces, and raw SQLite access with `Microsoft.Data.Sqlite`.
+- Keep the domain centered on the user story: a coach manages Brazil's starting eleven, with at most 11 players and positions derived from pitch coordinates.
+- Store user credentials with hashed passwords and expose authenticated endpoints with JWT bearer tokens.
+- Confirmed lineups are snapshots persisted in SQLite and exposed publicly through `GET /api/team/public`.
+- Keep React components small and typed. Use hooks/context for auth and API state, and keep drag/drop state close to the pitch components.
+- The frontend pitch should behave like a football lineup board: draggable player cards, responsive field layout, dynamic positions, formation display, and lineup confirmation.
+
+## Test Naming
+
+- Name test classes as `{Feature}Tests`, grouped by layer or API area.
+- Use PascalCase and underscore separators in test method names.
+- Prefer `MethodOrAction_ExpectedResult_WhenCondition`. Omit `WhenCondition` only when the scenario is obvious.
+- Unit tests should start with the real method under test, such as `ConfirmTeamAsync_ThrowsInvalidOperationException_WhenLineupDoesNotHaveElevenPlayers`.
+- API integration tests should start with the HTTP action, such as `PostTeamConfirm_Returns409Conflict_WhenLineupIsIncomplete`.
+- `[Theory]` tests should describe the shared behavior once; keep specific cases in `InlineData`.
+- Use explicit result verbs such as `Returns`, `Throws`, `Rejects`, `Stores`, `Creates`, and `Recalculates`.
+- Keep shared test doubles and seed helpers under `Support/Fakes` and `Support/Fixtures` instead of private nested classes when reused.
